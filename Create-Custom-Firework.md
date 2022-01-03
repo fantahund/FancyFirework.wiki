@@ -12,3 +12,15 @@ FireWorksRegistry registry = FancyFirework.getPlugin().getRegistry();
 
 registry.register(yourCustomFirework);
 ```
+
+Each firework requires a unique NamespacedKey to identify it. It is recommended to use your plugin for the NamespacedKey.
+```java
+new NamespacedKey(yourPlugin, "your_custom_firework");
+```
+
+
+# BlockFireWork
+
+
+
+# ItemFireWork
