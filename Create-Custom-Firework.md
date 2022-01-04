@@ -3,7 +3,7 @@ To create a new Firework, you need to write your own class in your separate plug
 Basic structure:
 - The plugin has one instance of the Firework class per key, which will be registered.
 - That Firework creates an ItemStack, which contains a NBT tag containing the Firework key.
-- States like Location specific tasks will be saved and handled in separate objects. (See BatteryFirework)
+- States like Location specific tasks will be saved and handled in separate objects.
 
 Creating a new Firework is as simple as extending the `AbstractFireWork` class.  
 There are two default abstract classes with predefined behaviour.
