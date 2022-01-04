@@ -58,10 +58,12 @@ There are a few methods that are called dependent on the action.
      */
     public abstract void onTick(Task task, boolean active);
 ```
-The methods are only called once! To have a behaviour like the battery fireworks, you need to start a task that actually spawns the effects and fireworks.  
+The methods are only called once (except for the `onTick`)!  
+To have a behaviour like the battery fireworks, you need to start a task that actually spawns the effects and fireworks.  
 
 ### Task
 The task represents the state of an individually placed firework. It handles the runtime of the firework and can be used to spawn effects, etc.  
+
 The task requires the properties:  
 `player` - The player that executed the task. e.g. who lit the firework.  
 `armorStand` - The ArmorStand that this task belongs to.  
@@ -69,5 +71,11 @@ The task requires the properties:
 `delay` - The initial delay of the task. In ticks.  
 `period` - The period of the task. In ticks.  
 `taskTORun` - The task that runs every period.
+
+You can of course extend the Task class too, to save custom settings and or Runnables, etc.
+
+Each tick, the task will call the `BlockFireWork#onTick`, even before the initial delay has passed!  
+To check if the delay has passed, use the `active` argument from the onTick or the `Task#isActive` method.
+
 
 ## ItemFireWork
